@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adu Prasad Upreti | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f5f7ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fbff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #3b82f6;
+      --accent-strong: #1d4ed8;
+      --shadow: 0 24px 70px rgba(15, 23, 42, 0.1);
+      --radius: 28px;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fbff 55%, #ffffff 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -80px;
+      right: -80px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.18), transparent 55%);
+      filter: blur(44px);
+      pointer-events: none;
+    }
+
+    .page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--accent-strong);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
+      gap: 40px;
+      align-items: start;
+      padding: 56px 0 60px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--accent-strong);
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 4vw, 4.8rem);
+      line-height: 0.95;
+      margin-bottom: 22px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: grid;
+      gap: 14px;
+      margin: 32px 0 0;
+    }
+
+    .hero-meta a,
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.96rem;
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      color: var(--accent-strong);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 30px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #fff;
+      box-shadow: 0 20px 38px rgba(59, 130, 246, 0.2);
+    }
+
+    .btn-secondary {
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent-strong);
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-panel {
+      position: relative;
+      background: var(--surface);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      overflow: hidden;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 170px;
+      height: 170px;
+      background: rgba(59, 130, 246, 0.14);
+      border-radius: 50%;
+    }
+
+    .hero-panel h2 {
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-panel p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-list li {
+      display: grid;
+      gap: 8px;
+    }
+
+    .info-title {
+      color: var(--accent-strong);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .info-text {
+      color: var(--text);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .section {
+      margin-top: 56px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+      font-size: 0.92rem;
+      color: var(--accent-strong);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .section-title span {
+      display: inline-flex;
+      width: 46px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .card h3 {
+      margin-bottom: 18px;
+      font-size: 1.18rem;
+    }
+
+    .card p,
+    .card li,
+    .timeline-item p,
+    .timeline-item time {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .skill-group {
+      display: grid;
+      gap: 18px;
+    }
+
+    .skill-group h4 {
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+    }
+
+    .tag-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #eef5ff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 22px;
+    }
+
+    .timeline-item {
+      background: var(--surface-soft);
+      border-radius: 28px;
+      padding: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item h4 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .timeline-item time {
+      display: block;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    .timeline-item ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-item li {
+      display: flex;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.97rem;
+    }
+
+    .timeline-item li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-list,
+    .extra-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-list li,
+    .extra-list li {
+      padding-left: 18px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .project-list li::before,
+    .extra-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-strong);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+    }
+
+    .contact-card form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-group label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field-group input,
+    .field-group textarea {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 1rem;
+      width: 100%;
+      background: #fbfdff;
+      color: var(--text);
+    }
+
+    .field-group textarea {
+      min-height: 170px;
+      resize: vertical;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .grid-2,
+      .details-grid,
+      .contact-grid,
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 18px 42px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-panel,
+      .card,
+      .contact-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Adu Prasad Upreti</div>
+      <nav>
+        <a href="#objective">Objective</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Chief AI & Growth Officer</p>
+        <h1>AI-driven growth leader building agent-based automation and recruitment technology</h1>
+        <p>Currently serving as Chief AI & Growth Officer at Vrit Jobs, I lead AI automation initiatives, internal tech innovation, and B2B expansion strategies. I design systems that automate recruitment workflows, improve operational efficiency, and drive sustainable business growth.</p>
+        <div class="hero-buttons">
+          <a class="btn-primary" href="#contact">Get in touch</a>
+          <a class="btn-secondary" href="#experience">View experience</a>
+        </div>
+        <div class="hero-meta">
+          <a href="mailto:yaduupreti8@gmail.com">yaduupreti8@gmail.com</a>
+          <span>+977-9745717445</span>
+          <a href="https://www.linkedin.com/in/adu-upreti" target="_blank">LinkedIn</a>
+          <a href="https://github.com/adu-upreti" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <h2>Career objective</h2>
+        <p>AI-driven Growth Leader and Business Strategist with strong expertise in recruitment technology, automation systems, and B2B expansion. Currently serving as Chief AI & Growth Officer at Vrit Jobs, leading AI automation initiatives, internal tech innovation, and business scaling strategies. Passionate about building agent-based AI systems that automate operations, enhance recruitment efficiency, and drive sustainable organizational growth.</p>
+      </aside>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-title"><span></span>Skills</div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Technical Skills</h3>
+          <ul class="tag-list">
+            <li class="tag">Python (Django)</li>
+            <li class="tag">REST API Development</li>
+            <li class="tag">JavaScript</li>
+            <li class="tag">n8n</li>
+            <li class="tag">Ollama</li>
+            <li class="tag">API Integration</li>
+            <li class="tag">RAG</li>
+            <li class="tag">Vector Databases</li>
+            <li class="tag">AI Micro-Agents</li>
+            <li class="tag">MySQL</li>
+            <li class="tag">HTML/CSS</li>
+            <li class="tag">Web Hosting</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>AI & Automation</h3>
+          <ul class="tag-list">
+            <li class="tag">AI Agent Architecture</li>
+            <li class="tag">Internal Process Automation</li>
+            <li class="tag">Recruitment Automation</li>
+            <li class="tag">LLM Integration</li>
+            <li class="tag">Prompt Engineering</li>
+            <li class="tag">Workflow Optimization</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="card">
+          <h3>Professional Skills</h3>
+          <ul class="tag-list">
+            <li class="tag">B2B Development</li>
+            <li class="tag">Strategic Partnerships</li>
+            <li class="tag">Growth Strategy</li>
+            <li class="tag">Revenue Expansion</li>
+            <li class="tag">Team Leadership</li>
+            <li class="tag">Market Research</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Additional Skills</h3>
+          <ul class="info-list">
+            <li>
+              <div class="info-title">Web Hosting</div>
+              <div class="info-text">cPanel, Vercel, Netlify</div>
+            </li>
+            <li>
+              <div class="info-title">Data Analytics</div>
+              <div class="info-text">Data-driven reporting and BI insights</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="section-title"><span></span>Work Experience</div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <h4>Chief AI & Growth Officer</h4>
+          <time>Vrit Jobs | May 2025 – Present</time>
+          <p>Promoted from Business Development Executive to Chief AI & Growth Officer in January 2026. Leading AI automation, internal tech innovation, and B2B expansion for recruitment and training services.</p>
+          <ul>
+            <li>Designed and deployed AI-powered micro-agents to automate internal recruitment and training operations.</li>
+            <li>Reduced manual HR and coordination tasks significantly through intelligent workflow automation.</li>
+            <li>Head of Tech & Automation Team, overseeing AI development initiatives and internal product innovation.</li>
+            <li>Leading development of AI-based recruitment automation systems tailored to Nepalese companies.</li>
+            <li>Managing B2B tech integrations and helping corporate clients adopt recruitment and training technology solutions.</li>
+            <li>Aligning AI product strategy with business growth objectives.</li>
+            <li>Driving AI-based training programs, including Generative AI and Agentic AI Application Development.</li>
+          </ul>
+        </article>
+        <article class="timeline-item">
+          <h4>Business Development Executive</h4>
+          <time>Skill Spark Pvt Ltd | Sep 2024 – Apr 2025</time>
+          <p>Bridged technology and business teams, aligned software solutions with market needs, and led project coordination for growth-minded clients.</p>
+          <ul>
+            <li>Led project coordination and strategic partnerships.</li>
+            <li>Delivered tech-driven business expansion strategies.</li>
+          </ul>
+        </article>
+        <article class="timeline-item">
+          <h4>Marketing Manager</h4>
+          <time>Vrindavan Misthanna Bhandar | Nov 2022 – Jan 2024</time>
+          <p>Executed digital marketing strategies to improve online visibility and customer engagement for a retail brand.</p>
+          <ul>
+            <li>Improved online visibility through digital marketing and SEO.</li>
+            <li>Increased customer engagement through social media optimization.</li>
+            <li>Created analytical reports for data-driven decision making.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="card" style="margin-top: 24px;">
+        <h3>Key achievements (BDE phase)</h3>
+        <ul class="info-list">
+          <li>
+            <div class="info-title">Revenue growth</div>
+            <div class="info-text">Achieved 200% revenue growth within 2 months of joining.</div>
+          </li>
+          <li>
+            <div class="info-title">Institution partnerships</div>
+            <div class="info-text">Built partnerships with 20+ academic institutions.</div>
+          </li>
+          <li>
+            <div class="info-title">Corporate clients</div>
+            <div class="info-text">Converted CG Group, Dynamic Technosoft, Eminence Eyes, and others into long-term clients.</div>
+          </li>
+          <li>
+            <div class="info-title">Training programs</div>
+            <div class="info-text">Launched Data Analytics & BI program with 150+ enrollments across 5 batches in 2 months.</div>
+          </li>
+          <li>
+            <div class="info-title">Corporate collaborations</div>
+            <div class="info-text">Collaborated with Kumari Bank, Nabil Bank, Kamana Sewa and others for recruitment and training services.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="section-title"><span></span>Education & Certification</div>
+      <div class="details-grid">
+        <div class="card">
+          <h3>Education</h3>
+          <p><strong>BCS.IT – Bachelor of Computer Science (Hons.)</strong></p>
+          <p>KFA Business School, Kathmandu | 2024 – Present</p>
+        </div>
+        <div class="card">
+          <h3>Certification</h3>
+          <p><strong>Python Django – Skill Sikshaya</strong></p>
+          <p>Developed and deployed secure Django-based applications with optimized database architecture.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-title"><span></span>Projects</div>
+      <div class="card">
+        <ul class="project-list">
+          <li>Restaurant Website – Full-stack Django application with authentication and QR integration.</li>
+          <li>E-commerce Platform – Scalable backend architecture using Django & MySQL.</li>
+          <li>AI Recruitment Micro-Agent System – Built internal AI agents to automate candidate screening, coordination, and internal training workflows.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><span></span>Additional Information</div>
+      <div class="card">
+        <ul class="extra-list">
+          <li>Interests: AI Systems, Startup Growth, Agent-Based Automation, Business Strategy, Corporate Training</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-title"><span></span>Contact</div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Reach out</h3>
+          <p>For AI automation, recruitment tech, or business growth projects, connect by email or use the form. I can help build scalable systems, automate workflows, and support data-driven growth.</p>
+          <div class="form-note">Using the contact form will open your email client with a ready message. For direct form delivery, I can integrate EmailJS or Formspree.</div>
+        </div>
+        <div class="contact-card">
+          <form id="contact-form">
+            <div class="field-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="field-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Your email" required />
+            </div>
+            <div class="field-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+            </div>
+            <button class="btn-primary" type="submit">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Designed by Adu Prasad Upreti · Built with HTML, CSS, and JavaScript
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please complete all fields before sending.');
+        return;
+      }
+
+      const subject = encodeURIComponent(`Portfolio message from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+      );
+
+      window.location.href = `mailto:yaduupreti8@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
